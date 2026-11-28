@@ -47,6 +47,8 @@
       {% endif %}
     </div>
 
+    <div id="section-end" aria-hidden="true"></div>
+
     <!-- Footer -->
     {% include footer.liquid %}
 
@@ -73,5 +75,100 @@
     {% include scripts/jekyll_tabs.liquid %}
     {% include scripts/back_to_top.liquid %}
     {% include scripts/search.liquid %}
+    <!-- Optional edge scrolling between the five main site sections. -->
+    <style>
+      #section-scroll-hint {
+        position: fixed; left: 50%; bottom: 3.5rem; transform: translateX(-50%);
+        z-index: 1040; max-width: calc(100vw - 2rem); width: max-content;
+        padding: .65rem 1rem; border: 1px solid var(--global-divider-color);
+        border-radius: .5rem; background: var(--global-bg-color);
+        color: var(--global-text-color); box-shadow: 0 3px 16px rgba(0,0,0,.15);
+        font-size: .85rem; text-align: center; pointer-events: none;
+      }
+      #section-scroll-hint[hidden] { display: none; }
+    </style>
+    <script>
+      (() => {
+        const sections = [
+          { path: '{{ "/" | relative_url }}', name: 'About' },
+          { path: '{{ "/blog/" | relative_url }}', name: 'Announcements' },
+          { path: '{{ "/publications/" | relative_url }}', name: 'Publications' },
+          { path: '{{ "/repositories/" | relative_url }}', name: 'Project Repositories' },
+          { path: '{{ "/teaching/" | relative_url }}', name: 'Academic Teaching' }
+        ];
+        const path = location.pathname.replace(/\/?$/, '/');
+        const index = sections.findIndex(s => s.path === path);
+        if (index < 0) return;
+        const root = document.scrollingElement;
+        const hint = document.createElement('div');
+        hint.id = 'section-scroll-hint';
+        hint.setAttribute('role', 'status');
+        hint.setAttribute('aria-live', 'polite');
+        hint.hidden = true;
+        document.body.append(hint);
+        let armed = null, leaving = false, lastWheel = 0, distance = 0, gestureEligible = false;
+        let readyAt = performance.now() + 1500;
+        let touchStart = null;
+        const edge = direction => direction > 0
+          ? root.scrollTop + innerHeight >= root.scrollHeight - 4
+          : root.scrollTop <= 4;
+        const reset = () => { armed = null; hint.hidden = true; distance = 0; gestureEligible = false; };
+        const excluded = target => {
+          if (!(target instanceof Element)) return true;
+          if (target.closest('input, textarea, select, [contenteditable="true"], [role="dialog"], .modal, pre, iframe')) return true;
+          if (document.querySelector('.modal.show, [role="dialog"][aria-modal="true"]')) return true;
+          for (let el = target; el && el !== document.body && el !== root; el = el.parentElement) {
+            if (/(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 2) return true;
+          }
+          return false;
+        };
+        const attempt = (direction, fresh, amount) => {
+          const now = performance.now();
+          const next = sections[index + direction];
+          if (leaving || now < readyAt || !next || !edge(direction)) { reset(); return; }
+          if (!armed || armed.direction !== direction || now - armed.at > 5000) {
+            armed = { direction, at: now };
+            distance = 0;
+            hint.textContent = `Scroll ${direction > 0 ? 'down' : 'up'} again to ${next.name}`;
+            hint.hidden = false;
+            return;
+          }
+          if (!fresh || now - armed.at < 600) return;
+          distance += amount;
+          if (distance < 40) return;
+          leaving = true;
+          location.assign(next.path + (direction < 0 ? '#section-end' : ''));
+        };
+        window.addEventListener('wheel', event => {
+          if (event.ctrlKey || event.metaKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX) || excluded(event.target)) return;
+          const now = performance.now();
+          const fresh = now - lastWheel > 220;
+          if (fresh) gestureEligible = !!armed && now - armed.at >= 600;
+          lastWheel = now;
+          const amount = Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+          attempt(Math.sign(event.deltaY), fresh || gestureEligible, amount);
+        }, { passive: true });
+        window.addEventListener('touchstart', event => {
+          touchStart = event.touches.length === 1 && !excluded(event.target)
+            ? { y: event.touches[0].clientY, top: edge(-1), bottom: edge(1) } : null;
+        }, { passive: true });
+        window.addEventListener('touchend', event => {
+          if (!touchStart || !event.changedTouches.length) return;
+          const delta = touchStart.y - event.changedTouches[0].clientY;
+          const direction = Math.sign(delta);
+          const startedAtEdge = direction > 0 ? touchStart.bottom : touchStart.top;
+          touchStart = null;
+          if (Math.abs(delta) >= 70 && startedAtEdge) attempt(direction, true, Math.abs(delta));
+        }, { passive: true });
+        window.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
+        window.addEventListener('scroll', () => {
+          if (armed && !edge(armed.direction)) reset();
+        }, { passive: true });
+        window.addEventListener('pageshow', () => {
+          leaving = false; readyAt = performance.now() + 1500; reset();
+        });
+        window.addEventListener('keydown', event => { if (event.key === 'Escape') reset(); });
+      })();
+    </script>
   </body>
 </html>
