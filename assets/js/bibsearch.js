@@ -57,7 +57,11 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   if (yearSelect) yearSelect.addEventListener("change", filterItems);
   const updateFromHash = () => {
-    try { search.value = decodeURIComponent(window.location.hash.slice(1)); }
+    try {
+      const fragment = decodeURIComponent(window.location.hash.slice(1));
+      // The page-navigation anchor is not a publication search term.
+      search.value = fragment === "section-end" ? "" : fragment;
+    }
     catch (error) { search.value = ""; }
     filterItems();
   };
