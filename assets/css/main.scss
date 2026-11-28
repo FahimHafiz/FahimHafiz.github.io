@@ -3,8 +3,10 @@
 ---
 @charset "utf-8";
 
+
 // Dimensions
 $max-content-width: {{ site.max_width }};
+
 
 @import
   "variables",
@@ -23,3 +25,13 @@ $max-content-width: {{ site.max_width }};
   "tabler-icons/tabler-icons-filled.scss",
   "tabler-icons/tabler-icons-outline.scss"
 ;
+
+
+// Give large desktop windows more room without changing smaller layouts.
+@media (min-width: 1600px) {
+  body > .container,
+  #navbar > .container,
+  footer > .container {
+    max-width: 1120px;
+  }
+}
