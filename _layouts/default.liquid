@@ -100,6 +100,16 @@
         const index = sections.findIndex(s => s.path === path);
         if (index < 0) return;
         const root = document.scrollingElement;
+        const content = document.querySelector('[role="main"]');
+        const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fadeKey = 'section-scroll-arrival';
+        try {
+          const arrival = JSON.parse(sessionStorage.getItem(fadeKey) || 'null');
+          sessionStorage.removeItem(fadeKey);
+          if (arrival && arrival.path === path && Date.now() - arrival.at < 15000 && !reducedMotion()) {
+            content?.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+          }
+        } catch (_) { /* Navigation still works when storage is unavailable. */ }
         const hint = document.createElement('div');
         hint.id = 'section-scroll-hint';
         hint.setAttribute('role', 'status');
@@ -137,7 +147,14 @@
           distance += amount;
           if (distance < 40) return;
           leaving = true;
-          location.assign(next.path + (direction < 0 ? '#section-end' : ''));
+          const destination = next.path + (direction < 0 ? '#section-end' : '');
+          hint.hidden = true;
+          const navigate = () => location.assign(destination);
+          if (reducedMotion() || !content?.animate) { navigate(); return; }
+          try { sessionStorage.setItem(fadeKey, JSON.stringify({ path: next.path, at: Date.now() })); } catch (_) {}
+          const fade = content.animate([{ opacity: 1 }, { opacity: .25 }], { duration: 140, easing: 'ease-in', fill: 'forwards' });
+          fade.finished.then(navigate, navigate);
+          window.addEventListener('pageshow', () => fade.cancel(), { once: true });
         };
         window.addEventListener('wheel', event => {
           if (event.ctrlKey || event.metaKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX) || excluded(event.target)) return;
