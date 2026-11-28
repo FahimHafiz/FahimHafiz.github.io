@@ -17,7 +17,18 @@ pagination:
     after: 3 # The number of links after the current page
 ---
 
-<div class="post">
+<style>
+.announcements-page .header-bar { max-width: 100%; min-width: 0; }
+.announcements-page .header-bar h1 {
+  font-size: clamp(2rem, 7vw, 5rem);
+  line-height: 1.15;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+</style>
+
+<div class="post announcements-page">
 
 {% assign blog_name_size = site.blog_name | size %}
 {% assign blog_description_size = site.blog_description | size %}
