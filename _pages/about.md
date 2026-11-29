@@ -37,7 +37,7 @@ I am a PhD student at Pennsylvania State University, University Park, USA, worki
 
 Previously, I worked as an Assistant Professor in the <a href="https://cse.uiu.ac.bd">Department of CSE, United International University, Bangladesh</a>, where I am currently on study leave to pursue my PhD.
 
-I earned my BSc in EEE from <a href="https://www.buet.ac.bd/web/#/">Bangladesh University of Engineering and Technology (BUET)</a> in 2021. Recently, I completed my MSc under the supervision of <a href="https://scholar.google.com/citations?user=2DhrWFgAAAAJ">Dr. Swakkhar Shatabda</a> and <a href="https://scholar.google.com/citations?user=31mWMiEAAAAJ">Dr. Riasat Azim</a>. Additionally, I have been working as an RA for more than three years at the <a href="https://www.northsouth.edu/">North South University (NSU)</a> under the guidance of <a href="https://scholar.google.com/citations?user=Izxn2EMAAAAJ">Dr. Nafisa Noor</a> in Large Memristor Crossbar Arrays Analysis, hardware-security, circuit design, and Image Processing.
+I earned my BSc in EEE from <a href="https://www.buet.ac.bd/web/#/">Bangladesh University of Engineering and Technology (BUET)</a> in 2021. I completed my MSc under the supervision of <a href="https://scholar.google.com/citations?user=2DhrWFgAAAAJ">Dr. Swakkhar Shatabda</a> and <a href="https://scholar.google.com/citations?user=31mWMiEAAAAJ">Dr. Riasat Azim</a>. I had worked as an RA for around three years at the <a href="https://www.northsouth.edu/">North South University (NSU)</a> under the guidance of <a href="https://scholar.google.com/citations?user=Izxn2EMAAAAJ">Dr. Nafisa Noor</a> on large-scale circuit design, analysis and Image Processing.
 
 In my leisure time, i love to play table tennis and binge watch tv series!
 
