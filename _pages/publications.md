@@ -25,8 +25,46 @@ You can also [view my full CV (PDF)]({{ "/assets/pdf/Curriculum_Vitae_updated2.p
   <p id="publication-filter-status" role="status" aria-live="polite" style="margin-top: 0.5rem;"></p>
 </div>
 
-<div class="publications">
+<div class="publications publication-gallery">
 
 {% bibliography %}
 
 </div>
+
+<style>
+/* Larger paper figures, scoped to the full Publications page. */
+.publication-gallery ol.bibliography > li > .row {
+  display: grid;
+  grid-template-columns: clamp(160px, 22vw, 250px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-left: 0;
+  margin-right: 0;
+}
+.publication-gallery ol.bibliography > li > .row > div {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.publication-gallery .abbr figure { margin: 0; }
+.publication-gallery .abbr img.preview {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+  background: #fff;
+}
+@media (max-width: 575.98px) {
+  .publication-gallery ol.bibliography > li > .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .publication-gallery ol.bibliography > li > .row > .abbr {
+    width: min(78%, 260px);
+  }
+}
+</style>
